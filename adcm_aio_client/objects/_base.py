@@ -14,7 +14,7 @@ from collections import deque
 from collections.abc import Awaitable, Callable
 from contextlib import suppress
 from functools import cached_property, wraps
-from typing import Any, ParamSpec, Self, TypeVar
+from typing import Any, ClassVar, ParamSpec, Self, TypeVar
 
 from asyncstdlib.functools import CachedProperty
 
@@ -34,6 +34,8 @@ from adcm_aio_client.errors import (
     ObjectDeleteError,
     ObjectUpdateError,
     PermissionDeniedError,
+    ServerError,
+    UnitExecutionError,
 )
 
 P = ParamSpec("P")
@@ -86,10 +88,14 @@ convert_update_errors = _convert_object_errors(
 convert_delete_errors = _convert_object_errors(
     raise_as=ObjectDeleteError, on_errors=(ConflictError, PermissionDeniedError)
 )
+convert_unit_execution_errors = _convert_object_errors(
+    raise_as=UnitExecutionError, on_errors=(ConflictError, ServerError)
+)
 
 
 class InteractiveObject(WithProtectedRequester, WithRequesterProperty, AwareOfOwnPath):
-    PATH_PREFIX: str
+    PATH_PREFIX: ClassVar[str]
+    """@private"""
     _delete_on_refresh: deque[str]
 
     def __init_subclass__(cls: type[Self]) -> None:
