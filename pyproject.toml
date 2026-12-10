@@ -27,7 +27,7 @@ documentation = "https://arenadata.github.io/adcm-aio-client/adcm_aio_client.htm
 changelog = "https://github.com/arenadata/adcm-aio-client/releases"
 
 [tool.poetry]
-version = "0.2.1"
+version = "0.3.0"
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Topic :: Software Development :: Build Tools",
